@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gate G1 - Receipt Practice</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+
+      body {
+        background: #f8fafc;
+        color: #172033;
+        margin: 0;
+        padding: 2rem 1rem;
+      }
+
+      main {
+        background: #fff;
+        border: 1px solid #d1d5db;
+        border-radius: 0.75rem;
+        margin: 0 auto;
+        max-width: 48rem;
+        padding: 1.5rem;
+      }
+
+      .entry-area {
+        background: #f3f4f6;
+        border-radius: 0.5rem;
+        margin-top: 1.5rem;
+        padding: 1rem;
+      }
+
+      .entry-fields {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      input {
+        border: 1px solid #9ca3af;
+        border-radius: 0.25rem;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 0.5rem;
+        width: 100%;
+      }
+
+      button {
+        background: #1d4ed8;
+        border: 0;
+        border-radius: 0.25rem;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        margin-top: 1rem;
+        padding: 0.65rem 1rem;
+      }
+
+      button:hover {
+        background: #1e40af;
+      }
+
+      .receipt {
+        margin-top: 1.5rem;
+      }
+
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border: 1px solid #d1d5db;
+        padding: 0.75rem;
+        text-align: left;
+      }
+
+      th {
+        background: #f3f4f6;
+      }
+
+      .number {
+        text-align: right;
+      }
+
+      .total {
+        border-top: 2px solid #172033;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-top: 1rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Gate G1: Receipt Practice</h1>
+      <p>
+        Implement the receipt functions and test them in the browser console.
+        Your code can populate the receipt display below.
+      </p>
+      <section class="entry-area" aria-labelledby="entry-heading">
+        <h2 id="entry-heading">Enter item data</h2>
+        <div class="entry-fields">
+          <div>
+            <label for="item-name">Item name</label>
+            <input id="item-name" name="name" type="text" />
+          </div>
+          <div>
+            <label for="item-price">Price</label>
+            <input
+              id="item-price"
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div>
+            <label for="item-qty">Quantity</label>
+            <input id="item-qty" name="qty" type="number" min="1" step="1" />
+          </div>
+        </div>
+        <button id="add-item-button" type="button" onclick="addItem()">Add item</button>
+      </section>
+      <section
+        id="output"
+        class="receipt"
+        aria-labelledby="receipt-heading"
+        aria-live="polite"
+      >
+        <h2 id="receipt-heading">Item list</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" id="receipitems">Item</th>
+                <th scope="col" class="number">Price</th>
+                <th scope="col" class="number">Quantity</th>
+                <th scope="col" class="number">Line total</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-items">
+              <tr>
+                <td colspan="4">Receipt items will appear here.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button id="calculate-button" type="button" onclick="printReceipt()">Calculate receipt</button>
+        <p class="total" aria-live="polite">
+          Final total: <span id="receipt-total">Not calculated yet</span>
+        </p>
+      </section>
+    </main>
+    <script>
+      // TODO: Add the provided { name, price, qty } items.
+      var items = [];
+      var length = items.length;
+      var price = [];
+      var qty = [];
+      var subtotal = [];
+      var total = 0;
+
+      function addItem() {
+        addName = document.getElementById("item-name").value;
+        addPrice = parseFloat(document.getElementById("item-price").value);
+        addQty = parseInt(document.getElementById("item-qty").value);
+
+        items.push(addName);
+        price.push(addPrice);
+        qty.push(addQty);
+        length = items.length;
+      }
+
+      function computeSubtotal(price, qty) {
+        for (i = 0; i < length; i++) {
+          subtotal[i] = price[i] * qty[i];
+          total += subtotal[i];
+        }
+      }
+
+      function applyDiscount(total) {
+        total = total * 0.9;
+      }
+
+      function printReceipt() {
+        document.getElementById("receipt-items").innerHTML = "";
+
+        computeSubtotal(price, qty);
+
+        if (total > 500) {
+        applyDiscount(total);
+        }
+
+        for (i = 0; i < length; i++) {
+        document.getElementById("receipt-items").innerHTML += "<tr><td>" + items[i] + "</td><td class='number'>" + price[i] + "</td><td class='number'>" + qty[i] + "</td><td class='number'>" + subtotal[i] + "</td></tr>";
+        document.getElementById("receipt-total").innerHTML = total;
+        }
+      }
+    </script>
+  </body>
+</html>
