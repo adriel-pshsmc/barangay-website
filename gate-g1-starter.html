@@ -208,9 +208,6 @@
 
       function applyDiscount(total) {
         total = total * 0.9;
-      }
-      function applyDiscount(total) {
-        total = total * 0.9;
         return total;
       }
 
@@ -218,10 +215,15 @@
         total = computeSubtotal(price, qty);
 
         if (total > 500) {
+        discount = total;
+        document.getElementById("receipt-total").innerHTML = "Original total: " + total + " (10% discount applied)";
         total = applyDiscount(total);
+        discount = discount - total;
+        document.getElementById("receipt-total").innerHTML += "<br>Discount: " + discount;
+
         }
 
-        document.getElementById("receipt-total").innerHTML = total;
+        document.getElementById("receipt-total").innerHTML += "<br>Final total: " + total;
 
         total = 0;
       }
