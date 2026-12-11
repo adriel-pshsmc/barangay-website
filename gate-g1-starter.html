@@ -187,6 +187,13 @@
         price.push(addPrice);
         qty.push(addQty);
         length = items.length;
+
+        if (length = 1) {
+          document.getElementById("receipt-items").innerHTML = "";
+        }
+
+        document.getElementById("receipt-items").innerHTML += "<tr><td>" + items[length - 1] + "</td><td class='number'>" + price[length - 1] + "</td><td class='number'>" + qty[length - 1] + "</td><td class='number'>" + subtotal[length - 1] + "</td></tr>";
+
       }
 
       function computeSubtotal(price, qty) {
@@ -209,10 +216,9 @@
         applyDiscount(total);
         }
 
-        for (i = 0; i < length; i++) {
-        document.getElementById("receipt-items").innerHTML += "<tr><td>" + items[i] + "</td><td class='number'>" + price[i] + "</td><td class='number'>" + qty[i] + "</td><td class='number'>" + subtotal[i] + "</td></tr>";
         document.getElementById("receipt-total").innerHTML = total;
-        }
+
+        total = 0;
       }
     </script>
   </body>
