@@ -203,17 +203,22 @@
           subtotal[i] = price[i] * qty[i];
           total += subtotal[i];
         }
+        return total;
       }
 
       function applyDiscount(total) {
         total = total * 0.9;
       }
+      function applyDiscount(total) {
+        total = total * 0.9;
+        return total;
+      }
 
       function printReceipt() {
-        computeSubtotal(price, qty);
+        total = computeSubtotal(price, qty);
 
         if (total > 500) {
-        applyDiscount(total);
+        total = applyDiscount(total);
         }
 
         document.getElementById("receipt-total").innerHTML = total;
