@@ -167,8 +167,18 @@
                 <button id="calculate-button" type="button" onclick="reset()">Reset</button>
 
         <p class="total" aria-live="polite">
-          Final total: <span id="receipt-total">Not calculated yet</span>
+        <span id="receipt-total">Final total: Not calculated yet</span>
         </p>
+
+        <h2 id="entry-heading">Enter discount data</h2>
+        <div class="entry-fields">
+          <div>
+            <label for="item-name">Discount (in %)</label>
+            <input id="total-discount" name="name" type="text" />
+          </div>
+          <button id="add-item-button" type="button" onclick="setDiscount()">Apply Discount</button>
+
+          </div>
       </section>
     </main>
     <script>
@@ -179,6 +189,7 @@
       var qty = [];
       var subtotal = [];
       var total = 0;
+      var discount = 0.9;
 
       function addItem() {
         addName = document.getElementById("item-name").value;
@@ -206,21 +217,24 @@
         return total;
       }
 
-      function applyDiscount(total) {
-        total = total * 0.9;
+      function applyDiscount(total, discount) {
+        total = total * discount;
         return total;
+      }
+
+      function setDiscount() {
+        discount = 1 - (parseFloat(document.getElementById("total-discount").value) / 100);
+        return discount;
       }
 
       function printReceipt() {
         total = computeSubtotal(price, qty);
+        discount = setDiscount();
 
         if (total > 500) {
-        discount = total;
-        document.getElementById("receipt-total").innerHTML = "Original total: " + total + " (10% discount applied)";
-        total = applyDiscount(total);
-        discount = discount - total;
-        document.getElementById("receipt-total").innerHTML += "<br>Discount: " + discount;
-
+        document.getElementById("receipt-total").innerHTML = "Original total: " + total + " (" + (1 - discount) + "% discount applied)";
+        document.getElementById("receipt-total").innerHTML += "<br>Discount: " + (total * (1 - discount));
+        total = applyDiscount(total, discount);
         }
 
         document.getElementById("receipt-total").innerHTML += "<br>Final total: " + total;
