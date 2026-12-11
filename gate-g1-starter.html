@@ -164,6 +164,8 @@
           </table>
         </div>
         <button id="calculate-button" type="button" onclick="printReceipt()">Calculate receipt</button>
+                <button id="calculate-button" type="button" onclick="reset()">Reset</button>
+
         <p class="total" aria-live="polite">
           Final total: <span id="receipt-total">Not calculated yet</span>
         </p>
@@ -172,7 +174,7 @@
     <script>
       // TODO: Add the provided { name, price, qty } items.
       var items = [];
-      var length = items.length;
+      var length = 0;
       var price = [];
       var qty = [];
       var subtotal = [];
@@ -186,13 +188,13 @@
         items.push(addName);
         price.push(addPrice);
         qty.push(addQty);
-        length = items.length;
+        length = length + 1;
 
-        if (length = 1) {
+        if (length == 1) {
           document.getElementById("receipt-items").innerHTML = "";
         }
 
-        document.getElementById("receipt-items").innerHTML += "<tr><td>" + items[length - 1] + "</td><td class='number'>" + price[length - 1] + "</td><td class='number'>" + qty[length - 1] + "</td><td class='number'>" + subtotal[length - 1] + "</td></tr>";
+        document.getElementById("receipt-items").innerHTML += "<tr><td>" + items[length - 1] + "</td><td class='number'>" + price[length - 1] + "</td><td class='number'>" + qty[length - 1] + "</td><td class='number'>" + (price[length - 1] * qty[length - 1]) + "</td></tr>";
 
       }
 
@@ -208,8 +210,6 @@
       }
 
       function printReceipt() {
-        document.getElementById("receipt-items").innerHTML = "";
-
         computeSubtotal(price, qty);
 
         if (total > 500) {
@@ -219,6 +219,18 @@
         document.getElementById("receipt-total").innerHTML = total;
 
         total = 0;
+      }
+
+      function reset() {
+        items = [];
+        price = [];
+        qty = [];
+        subtotal = [];
+        total = 0;
+        length = 0;
+
+        document.getElementById("receipt-items").innerHTML = "<tr><td colspan='4'>Receipt items will appear here.</td></tr>";
+        document.getElementById("receipt-total").innerHTML = "Not calculated yet";
       }
     </script>
   </body>
